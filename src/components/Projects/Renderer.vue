@@ -13,7 +13,7 @@ const props = defineProps(['id']);
         :size="{ width: 500, height: undefined }"
     >
     
-    <h3>3D Renderer</h3>
+    <h4>3D Renderer</h4>
     <p>A basic 3D renderer originally made to be an extension of the Himawari game engine.</p>
     <p>In the process of optimizations, can run either fully on the CPU or use the GPU</p>
     <div class="status-bar">

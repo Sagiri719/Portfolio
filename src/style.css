@@ -36,6 +36,10 @@ body {
     cursor: url('cursors/Win95DefHand.png'), grab; */
 }
 
+h4 {
+    margin: 20px auto 0px auto;
+}
+
 *:not(.terminal-container, .terminal-container *, .post *) {
     font-family: 'Ms Sans Serif 2', sans-serif;
 }

@@ -17,10 +17,10 @@ const tab = ref('pl');
     >
     <div class="window-body">      
         <menu role="tablist">
-          <li @click="tab = 'pl'" role="tab" :aria-selected="tab == 'pl'"><a href="#tabs">Programming languages</a></li>
-          <li @click="tab = 'gd'" role="tab" :aria-selected="tab == 'gd'"><a href="#tabs">Game development</a></li>
-          <li @click="tab = 'la'" role="tab" :aria-selected="tab == 'la'"><a href="#tabs">Libraries and applications</a></li>
-          <li @click="tab = 'db'" role="tab" :aria-selected="tab == 'db'"><a href="#tabs">Databases</a></li>
+            <li @click="tab = 'pl'" role="tab" :aria-selected="tab == 'pl'"><a href="#tabs">Languages</a></li>
+            <li @click="tab = 'em'" role="tab" :aria-selected="tab == 'em'"><a href="#tabs">Embedded &amp; low level</a></li>
+            <li @click="tab = 'gd'" role="tab" :aria-selected="tab == 'gd'"><a href="#tabs">Game development</a></li>
+            <li @click="tab = 'tl'" role="tab" :aria-selected="tab == 'tl'"><a href="#tabs">Tools &amp; libraries</a></li>
         </menu>
         <div class="window" role="tabpanel">
 
@@ -32,40 +32,39 @@ const tab = ref('pl');
 
                     <div class="group">
                         <div class="icon-group">
-                            <p>Java</p>
-                            <img src="../assets/java.png" alt="Java icon">
+                            <p>C / C++</p>
+                            <img src="../assets/c.png" alt="C++ icon">
                         </div>
                     </div>
-    
-                    <div class="group">
-                        <div class="icon-group">
-                            <p>C#</p>
-                            <img src="../assets/csharp.png" alt="C# icon">
-                        </div>
-                    </div>
-    
+
                     <div class="group">
                         <div class="icon-group">
                             <p>Python</p>
                             <img src="../assets/python.png" alt="Python icon">
                         </div>
                     </div>
-    
+        
                     <div class="group">
                         <div class="icon-group">
-                            <p>C / C++</p>
-                            <img src="../assets/c.png" alt="C++ icon">
-    
+                            <p>Java</p>
+                            <img src="../assets/java.png" alt="Java icon">
                         </div>
                     </div>
-    
+        
+                    <div class="group">
+                        <div class="icon-group">
+                            <p>C#</p>
+                            <img src="../assets/csharp.png" alt="C# icon">
+                        </div>
+                    </div>
+        
                     <div class="group">
                         <div class="icon-group">
                             <p>JavaScript</p>
                             <img src="../assets/js.png" alt="JavaScript icon">
                         </div>
                     </div>
-    
+        
                 </div>
                 
                 <hr>
@@ -87,6 +86,63 @@ const tab = ref('pl');
                 </div>
             </div>
 
+          </div>
+
+          <div v-else-if="tab == 'em'" class="window-body">
+
+            <div class="board-row">
+
+                <div class="board">
+                    <img src="../assets/esp32.png" alt="ESP32 board icon">
+                    <p>ESP32</p>
+                </div>
+
+                <div class="board">
+                    <img src="../assets/raspberrypi.png" alt="Raspberry Pi board icon">
+                    <p>Raspberry Pi</p>
+                </div>
+
+                <div class="board">
+                    <img src="../assets/arduino.png" alt="Arduino board icon">
+                    <p>Arduino</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="pad-me emb-grid emb-grid-3">
+
+                <div>
+                  <p><b>RTOS and firmware</b></p>
+                  <ul>
+                    <li>FreeRTOS</li>
+                    <li>ESP-IDF</li>
+                    <li>Zephyr</li>
+                    <li>MicroPython</li>
+                  </ul>
+                </div>
+              
+                <div>
+                  <p><b>Peripherals</b></p>
+                  <ul>
+                    <li>SPI</li>
+                    <li>PWM</li>
+                    <li>GPIO</li>
+                    <li>CAN</li>
+                  </ul>
+                </div>
+              
+                <div>
+                  <p><b>Protocols</b></p>
+                  <ul>
+                    <li>Wi-Fi</li>
+                    <li>BLE</li>
+                    <li>MQTT</li>
+                  </ul>
+                </div>
+              
+              </div>
           </div>
 
           <div v-else-if="tab == 'gd'" class="window-body">
@@ -124,189 +180,60 @@ const tab = ref('pl');
 
           </div>
 
-            <div v-else-if="tab == 'la'" class="window-body">
+          <div v-else-if="tab == 'tl'" class="window-body">
+            <div class="pad-me emb-grid">
+          
+              <div>
+                <p><b>C++ libraries</b></p>
+                <ul>
+                  <li>SDL 2</li>
+                  <li>OpenGL</li>
+                  <li>Crow</li>
+                  <li>Detours</li>
+                </ul>
 
-                <div class="columns lib-container">
+                <p><b>Java libraries</b></p>
+                <ul>
+                  <li>Swing &amp; JavaFX</li>
+                  <li>LWJGL</li>
+                  <li>JUnit</li>
+                  <li>JDBC</li>
+                </ul>
 
-                    <div>
-    
-                        <div class="group">
-                            <div class="icon-group">
-                                <img src="../assets/java.png" alt="Java icon">
+                <p><b>Python libraries</b></p>
+                <ul>
+                  <li>Pandas</li>
+                  <li>SciPy</li>
+                  <li>BeautifulSoup</li>
+                  <li>PIL</li>
+                </ul>
+              </div>
+          
+              <div>
+                <p><b>Testing &amp; analysis</b></p>
+                <ul>
+                  <li>GoogleTest</li>
+                  <li>Valgrind</li>
+                  <li>clang-tidy</li>
+                </ul>
 
-                                <ul>
-                                    <div class="columns close">
-
-                                        <div>
-                                            <li>Jsoup</li>
-                                            <li>JDBC</li>
-                                            <li>Swing & JavaFX</li>
-                                        </div>
-                                        <div>
-                                            <li>LWJGL</li>
-                                            <li>JPA</li>
-                                            <li>JUnit</li>
-                                        </div>
-
-                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-        
-                        <div class="group">
-                            <div class="icon-group">
-                                <img src="../assets/csharp.png" alt="C# icon">
-
-                                <ul>
-                                    <div class="columns close">
-
-                                        <div>
-                                            <li>.NET</li>
-                                            <li>Windows Forms</li>
-                                            <li>XUnit</li>
-                                        </div>
-                                        <div>
-                                            <li>EFCore</li>
-                                        </div>
-                                    </div> 
-                                </ul>
-                            </div>
-                        </div>
-        
-                        <div class="group">
-                            <div class="icon-group">
-                                <img src="../assets/python.png" alt="Python icon">
-
-                                <ul>
-                                    <div class="columns close">
-                                        <div>
-                                            <li>Discord.py</li>
-                                            <li>PIL</li>
-                                            <li>BeautifulSoup</li>
-                                        </div>
-                                        <div>
-                                            <li>Pandas</li>
-                                            <li>Scipy</li>
-                                            <li>MicroPython</li>
-                                        </div>
-                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-        
-                        <div class="group">
-                            <div class="icon-group">
-                                <img src="../assets/c.png" alt="C++ icon">
-        
-                                <ul>
-                                    <li>SDL 2</li>
-                                    <li>Crow</li>
-                                    <li>Detours</li>
-                                </ul>
-
-                                <ul>
-                                    <li>OpenGL</li>
-                                    <li>Unity</li>
-                                </ul>
-
-                            </div>
-                        </div>
-        
-                        <div class="group">
-                            <div class="icon-group">
-                                <img src="../assets/js.png" alt="JavaScript icon">
-
-                                <ul>
-                                    <div class="columns close">
-                                        <div>
-                                            <li>Electron</li>
-                                            <li>Express</li>
-                                        </div>
-                                        <div>
-                                            <li>React</li>
-                                            <li>Vue</li>
-                                        </div>
-                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-        
-                    </div>
-                    
-                    <hr>
-                        
-                    <div class="pad-me">
-                        <p>
-                            
-                            <div>
-                                <div>
-                                    <p><b>Git</b></p>
-                                    <p>Version control tool</p>
-                                </div>
-
-                                <div>
-                                    <p><b>PlantUML</b></p>
-                                    <p>UML diagramming tool</p>
-                                </div>
-
-                                <div>
-                                    <p><b>GnuPlot</b></p>
-                                    <p>Plotting library</p>
-                                </div>
-
-                                <div>
-                                    <p><b>Make & CMake</b></p>
-                                    <p>Build automation tools</p>
-                                </div>
-
-                                <div>
-                                    <p><b>Maven</b></p>
-                                    <p>Build automation tool</p>
-                                </div>
-
-                            </div>
-
-                        </p>
-                    </div>
-                </div>
-
+                <p><b>Toolchain</b></p>
+                <ul>
+                  <li>GCC, Clang</li>
+                  <li>Make &amp; CMake</li>
+                  <li>Git</li>
+                </ul>
+          
+                <p><b>Documentation</b></p>
+                <ul>
+                    <li>Doxygen</li>
+                    <li>PlantUML</li>
+                    <li>GnuPlot</li>
+                </ul>
+              </div>
+          
             </div>
-
-            <div v-else-if="tab == 'db'" class="window-body">
-                
-                <div class="game-group-container">
-
-                    <div class="game-group">
-                        <div class="game-icon-group ">
-                            <p>SQLite3</p>
-                            <img src="../assets/sqlite.png" alt="SQLite icon">
-                        </div>
-                    </div>
-    
-                    <div class="game-group">
-                        <div class="game-icon-group ">
-                            <p>MySQL</p>
-                            <img src="../assets/mysql.png" alt="MySQL icon">
-                        </div>
-                    </div>
-    
-                    <div class="game-group">
-                        <div class="game-icon-group ">
-                            <p>Oracle database</p>
-                            <img src="../assets/oracle.png" alt="Oracle icon">
-                        </div>
-                    </div>
-    
-                    <div class="game-group">
-                        <div class="game-icon-group ">
-                            <p>MongoDB</p>
-                            <img src="../assets/mongo.png" alt="MongoDB icon">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-    
+          </div>
         </div>
       </div>
 
@@ -325,19 +252,6 @@ const tab = ref('pl');
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.lib-container > div:first-child {
-    width: 100%;
-}
-
-.lib-container > div:first-child > div .icon-group{
-    width: 100%;
-}
-
-.lib-container > div:first-child > div .icon-group ul{
-    width: 80%;
-    padding-left: 20px;
 }
 
 .icon-group img {
@@ -369,15 +283,6 @@ const tab = ref('pl');
     margin: auto;
 
     width: 100%;
-}
-
-.close {
-    
-    float: left;
-}
-
-.close div {
-    margin-right: 30px;
 }
 
 .game-group-container {
@@ -415,4 +320,53 @@ const tab = ref('pl');
 
     image-rendering: pixelated;
 }
+
+.emb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+}
+
+.emb-grid ul {
+    margin-top: 4px;
+    padding-left: 20px;
+}
+
+.emb-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 16px;
+}
+
+.board-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+
+    gap: 28px;
+
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.board img {
+    width: 64px;
+    height: 64px;
+    display: block;
+
+    image-rendering: pixelated;
+}
+
+.board p {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 6px 0 0 0;
+}
+
 </style>

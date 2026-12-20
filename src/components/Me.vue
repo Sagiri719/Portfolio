@@ -28,7 +28,7 @@ function openInfo() {
         title="Sagiri721"
         :resizeable="true"
         :closeable="true"
-        :size="{ width: 420, height: undefined }"
+        :size="{ width: 480, height: undefined }"
     >
     
         <div class="columns square">    
@@ -40,10 +40,33 @@ function openInfo() {
                 </div>
 
                 <p class="body">
-                    I'm a {{ myAge() }}, a software engineering student focused on <strong>graphics and systems programming</strong>,
-                    with a strong interest in <strong>game development</strong> and <strong>video-game modding</strong>. I am experienced in building <strong>custom engines</strong>, <strong>rendering systems</strong>, and <strong>backend services</strong>. I'm particularly interested in systems design, computer graphics, operating systems, and mathematics, and I also enjoy traditional painting and electronics outside of coding.
+                    I'm a {{ myAge() }} years old software engineer focused on <strong>graphics and low-level programming</strong>,
+                    with a strong interest in <strong>game development</strong> and <strong>video-game modding</strong>. I am experienced in building 
+                    <strong>embedded Linux software</strong>, <strong>custom engines</strong>, and <strong>backend services</strong>. I'm particularly 
+                    interested in systems design, computer graphics, operating systems, and mathematics, and I also enjoy traditional painting and electronics outside of coding.
         
                     I learned to code with GameMaker 7 when I was around 14 and I've been making stuff ever since.
+
+                    <div class="experience">
+
+                        <div>
+                            <strong>Academic path</strong>
+                            <ul class="thingslist">
+                                <li> <img src="/img/colgaia.png" alt="Colégio de Gaia"> <span>(2023) Certificated as Informatics technician</span></li>
+                                <li> <img src="/img/isep.png" alt="Insituto Superior de Engenharia do Porto"> <span> (2026) Bachelor in Informatics engineering</span></li>
+                                <li> <img src="/img/isep.png" alt="Insituto Superior de Engenharia do Porto"> <span>Masters in Critical software systems</span></li>
+                            </ul>
+                        </div>
+    
+                        <div>
+                            <strong>Work experience</strong>
+                            <ul class="thingslist">
+                                <li> <img src="/img/rfa.png" alt="RFA consulting"> <span>(2022-2023) Software developer</span></li>
+                                <li> <img src="/img/bmw.png" alt="BMW Group (Critical Techworks)"> <span> Embedded Linux developer</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </p>
 
                 <p class="body">
@@ -68,6 +91,10 @@ function openInfo() {
 </template>
 
 <style scoped>
+
+.experience {
+    margin-top: 10px;
+}
 
 .subtitle {
     text-align: center;
@@ -94,6 +121,24 @@ function openInfo() {
     height: 200px;
     margin: auto 30px;
     display: block;
+}
+
+.thingslist {
+    list-style: none;
+    padding: 0%;
+}
+
+.thingslist li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.thingslist li img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    border-radius: 10%;
 }
 
 </style>

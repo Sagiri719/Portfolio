@@ -19,7 +19,7 @@ const props = defineProps(['id']);
             <div class="network-node" style="left: 10px; top: 30px;">
                 <img src="/icons/computer-4.png" alt="">
                 <p>Github</p>
-                <a href="https://github.com/Sagiri721">@Sagiri721</a>
+                <a href="https://github.com/Sagiri719">@Sagiri719</a>
             </div>
 
             <div class="network-node" style="left: 330px; top: 10;">
@@ -32,7 +32,7 @@ const props = defineProps(['id']);
             <div class="network-node" style="left: 150px; top: 50px;">
                 <img src="/icons/computer-4.png" alt="">
                 <p>Youtube</p>
-                <a href="https://www.youtube.com/@sagiri721">@sagiri721</a>
+                <a href="https://www.youtube.com/@sagiri719">@sagiri719</a>
             </div>
 
             <div class="network-node" style="left: 20px; top: 150px;">
@@ -45,7 +45,7 @@ const props = defineProps(['id']);
             <div class="network-node" style="left: 170px; top: 230px;">
                 <img src="/icons/joystick-5.png" alt="">
                 <p>Itch.io</p>
-                <a href="https://sagiri721.itch.io/">Sagiri721</a>
+                <a href="https://sagiri719.itch.io/">Sagiri719</a>
             </div>
 
             <div class="network-node" style="left: 320px; top: 190px;">

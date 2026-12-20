@@ -4,7 +4,7 @@ import { generateId } from '../data/Utils';
 import Window from './Window.vue';
 
 const data = ref({ content: "Loading", author: "Loading" });
-const apiURL = "https://api.quotable.io/random";
+const apiURL = "https://dummyjson.com/quotes/random";
 
 const props = defineProps(['id']);
 
@@ -15,7 +15,7 @@ fetch(apiURL, {
     .then(response => response.json())
     .then(result => {
         data.value = {
-            content: result.content,
+            content: result.quote,
             author: result.author
         };
     })

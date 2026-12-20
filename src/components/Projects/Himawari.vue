@@ -13,7 +13,7 @@ const props = defineProps(['id']);
         :size="{ width: 500, height: undefined }"
     >
     
-    <h3>Himawari2D</h3>
+    <h4>Himawari2D</h4>
     <p>Himawari2D is a small 2D game engine I developed as a Professional Aptitude Project (PAP) in my last year of highschool.</p>
     <p>Although limited, Himawari is capable of powering basic games that don't require much computational power</p>
     <div class="status-bar">

@@ -10,7 +10,7 @@ const props = defineProps(['id']);
         title="Achievements"
         :resizeable="true"
         :closeable="true"
-        :size="{ width: 340, height: undefined }"
+        :size="{ width: 420, height: undefined }"
     >
    
         <div>
@@ -46,6 +46,12 @@ const props = defineProps(['id']);
                     <p class="silver"><b>2nd place finish</b></p>
                 </div>
 
+                <div class="window">
+                    <p><b>Data-set-go</b></p>
+                    <p>Datathon hosted by E-REDES</p>
+                    <p class="gold"><b>Finalist</b></p>
+                </div>
+
             </div>
         </div>
 
@@ -74,6 +80,10 @@ const props = defineProps(['id']);
 
 .silver {
     text-shadow: 0 0 5px #494949; 
+}
+
+.gold {
+    text-shadow: 0 0 5px #ffd700; 
 }
 
 </style>

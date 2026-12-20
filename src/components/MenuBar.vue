@@ -94,6 +94,7 @@ setInterval(() => {
                         
                         <ul>
                             <li @click="openProgram('ledriver')">LEDC68 Driver</li>
+                            <li @click="openProgram('cslab')">Capsule dispenser</li>
                         </ul>
                         </details>
                     </li>
@@ -110,20 +111,13 @@ setInterval(() => {
                         </details>
                     </li>
 
-                    <li>
-                        <details open>
-                        <summary>Academic</summary>
-                        
-                        <ul>
-                            <li @click="openProgram('himawari')">Himawari2D</li>
-                            <li @click="openProgram('shodrone')">Shodrone</li>
-                            <li @click="openProgram('portit')">PorTiT</li>
-                        </ul>
-                        </details>
-                    </li>
-
+                    <li @click="openProgram('himawari')">Himawari2D</li>
+                    <!-- <li @click="openProgram('shodrone')">Shodrone</li> -->
+                    <li @click="openProgram('portit')">PorTiT</li>
                     <li @click="openProgram('renderer')">Basic 3D renderer</li>
-                    <li @click="openProgram('chara-arquive')">Character archive</li>
+                    <li @click="openProgram('afuradanime')">Afuradanime</li>
+                    <li @click="openProgram('anadi')">EV charger installation predictor</li>
+
                 </ul>
                 </details>
             </li>
@@ -145,7 +139,7 @@ setInterval(() => {
 
         <br>
         <button @click="closeAll" class="default">Close all windows</button>
-        <button @click="openProgram('system')">Info</button><br>
+        <button @click="openProgram('system')">Settings</button><br>
 
         <br>
         

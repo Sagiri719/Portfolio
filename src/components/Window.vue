@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch, onBeforeUnmount } from 'vue'
 import { Rectangle } from '../data/Rectangle';
 import { usePrograms } from '../composables/Programs';
 
@@ -7,20 +7,29 @@ import { usePrograms } from '../composables/Programs';
 const MARGIN = 32;
 const HALF_MARGIN = MARGIN / 2;
 const MINIMIZE_OVERLAP_THRESHOLD = 10;
-const windowToRectangle = () => {
 
-    const windowElement = document.getElementById(props.id + '-window');
+const getZoom = () => {
+    const z = document.body.style.zoom;
+    return (typeof z === 'string' && z.endsWith('%')) ? parseFloat(z) / 100 : 1;
+};
 
-    const thisWindowWidth = (dimensions.value.width? dimensions.value.width : windowElement.clientWidth + windowElement.offsetWidth) - HALF_MARGIN;
-    const thisWindowHeight = (dimensions.value.height? dimensions.value.height : windowElement.clientHeight + windowElement.offsetHeight) - HALF_MARGIN;
+const getMaxPosition = (el) => {
+    const zoom = getZoom();
+    return {
+        x: Math.max(0, window.innerWidth / zoom - el.offsetWidth - MARGIN),
+        y: Math.max(0, window.innerHeight / zoom - el.offsetHeight - MARGIN),
+    };
+};
 
-    return new Rectangle(
-        position.value.x - HALF_MARGIN, 
-        position.value.y - HALF_MARGIN, 
-        thisWindowWidth,
-        thisWindowHeight
-  );
-}
+const clampToViewport = () => {
+    const el = document.getElementById(props.id + '-window');
+    if (!el) return;
+    const max = getMaxPosition(el);
+    position.value = {
+        x: Math.min(Math.max(0, position.value.x), max.x),
+        y: Math.min(Math.max(0, position.value.y), max.y),
+    };
+};
 
 const programs = usePrograms();
 
@@ -66,34 +75,19 @@ window.addEventListener('mouseup', () => {
     isDragging.value = false;
 });
 
+let resizeObserver;
+onBeforeUnmount(() => resizeObserver?.disconnect());
+
 onMounted(() => {
 
-  const calculateRandomPosition = () => {
-
-    const windowElement = document.getElementById(props.id + '-window');
-
-    var thisWindowWidth = (dimensions.value.width? dimensions.value.width : windowElement.clientWidth) + MARGIN;
-    var thisWindowHeight = (dimensions.value.height? dimensions.value.height : windowElement.clientHeight) + MARGIN;
-
-    const zoomValue = document.body.style.zoom || 1;
-    let zoomPercentage = 1; // Default zoom value
-    if (typeof zoomValue === 'string' && zoomValue.endsWith('%')) 
-        zoomPercentage = parseFloat(zoomValue) / 100;
-
-    console.log('Zoom percentage:', zoomPercentage);
-
-    // Use zoom to reduce window accordingly
-    const availableWidth = window.innerWidth / zoomPercentage;
-    const availableHeight = window.innerHeight / zoomPercentage;
-
-    const windowXX = availableWidth - thisWindowWidth;
-    const windowYY = availableHeight - thisWindowHeight;
-
-    return {
-        x: Math.floor(Math.random() * windowXX),
-        y: Math.floor(Math.random() * windowYY)
+    const calculateRandomPosition = () => {
+        const el = document.getElementById(props.id + '-window');
+        const max = getMaxPosition(el);
+        return {
+            x: Math.floor(Math.random() * max.x),
+            y: Math.floor(Math.random() * max.y),
+        };
     };
-  };
 
   // Find a non-colliding position (if possible)
   position.value = props.start_position || calculateRandomPosition();
@@ -114,6 +108,11 @@ onMounted(() => {
 
   programs.requestFocus(props.id);
 
+  resizeObserver = new ResizeObserver(() => {
+    if (!isDragging.value) clampToViewport();
+  });
+
+  resizeObserver.observe(document.getElementById(props.id + '-window'));
 });
 
 const handleFocus = () => {

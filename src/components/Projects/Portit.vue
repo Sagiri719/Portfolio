@@ -23,7 +23,7 @@ const slides = [
     {
         src: img3,
         alt: 'An isometric view of a port with warehouses, cranes and docks, a vessel is moored on the first dock',
-        legend: 'Fig3 - A 3d visualization of the port'
+        legend: 'Fig3 - A 3d visualisation of the port'
     }
 ];
 </script>
@@ -37,14 +37,18 @@ const slides = [
         :size="{ width: 500, height: undefined }"
     >
     
-    <h3>PorTiT Port Management System</h3>
-    <p>A back-end and front-end SPA system to manage vessel scheduling and resource allocation, ensuring system reliability with automated end-to-end testing using Playwright.</p>
-    <p>Engineered a RESTful API in C# (.NET Core), implementing a Layered Architecture to decouple complex validation logic from high-volume data access.</p>
-    <p>Includes external authentication with Google and a smart Prolog scheduling system to automatically find the most optimal arrangament of vessel visits in a given day, and a dynamic 3D visualization fo the port in THREE.js with a daynight cycle and accurate representation of vessel arrivals.</p>
+    <h4>PorTiT Port Management</h4>
+    <p>A university project, built in a team of four, to manage vessel scheduling and resource allocation in a port. 
+        Composed of a REST API in C#, a Vue SPA, MySQL and MongoDB databases, Google authentication, a genetic algortihm to optimize 
+        scheduling od vessels and a 3D realtime visualization of the port.</p>
+    <p>The scheduling is done by a Prolog service that finds the arrangement of a day's vessel visits with the least total delay, and the backend calls it over HTTP.</p>
+    <p>The port also has a 3D view in THREE.js where vessels move according to real schedule data, 
+        with a day/night cycle.</p>
     <div class="status-bar">
         <p class="status-bar-field">Made using: C#, TypeScript, Prolog, Vue, MySQL, MongoDB</p>
         <p class="status-bar-field">Status: <span class="good">Finished</span></p>
     </div>
+
 
     <br>
 
